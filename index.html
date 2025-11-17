@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>p5.js 動畫選單</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="menu-container">
+        <nav class="side-menu">
+            <ul>
+                <li><a href="#">第一單元作品</a></li>
+                <li><a href="#">第一單元講義</a></li>
+                <li><a href="#">測驗系統</a></li>
+                <li><a href="#">回到首頁</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <!-- Iframe 彈出視窗 -->
+    <div id="iframe-overlay">
+        <div id="iframe-wrapper">
+            <button id="close-iframe-btn">&times;</button>
+            <iframe id="content-iframe" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>氣球點擊遊戲</title>
+    
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden; /* 防止畫布導致捲軸 */
+            font-family: Arial, sans-serif;
+        }
+        
+        /* 設置 p5.js 畫布容器樣式（確保它位於背景） */
+        canvas {
+            display: block;
+        }
+        
+        /* 選單按鈕樣式 */
+        #menu-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000; /* 確保按鈕在畫布和 iframe 上方 */
+            padding: 10px 15px;
+            background-color: #eb6424; /* 沿用橘色 */
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* iframe 容器樣式 */
+        #iframe-container {
+            display: none; /* 預設隱藏 */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 居中 */
+            width: 70%; /* 寬度 70% */
+            height: 85%; /* 高度 85% */
+            background-color: white;
+            border: 5px solid #eb6424;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+            z-index: 999; /* 位於畫布上方，按鈕下方 */
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        #iframe-content {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* 關閉按鈕樣式 */
+        #close-iframe {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #eb6424;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1001; /* 確保在 iframe 內容上方 */
+        }
+    </style>
+</head>
+<body>
+    
+    <button id="menu-button" onclick="showLectureNotes()">
+        期中報告講義
+    </button>
+
+    <div id="iframe-container">
+        <button id="close-iframe" onclick="hideIframe()">&times;</button>
+        <iframe id="iframe-content" src="" allowfullscreen></iframe>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/addons/p5.sound.js"></script> 
+    <script src="sketch.js"></script>
+
+    <script>
+        const lectureUrl = 'https://hackmd.io/@jimtku/r14pSWdxWg';
+        const iframeContainer = document.getElementById('iframe-container');
+        const iframeContent = document.getElementById('iframe-content');
+
+        function showLectureNotes() {
+            // 設置 URL 並顯示 iframe
+            iframeContent.src = lectureUrl;
+            iframeContainer.style.display = 'block';
+        }
+
+        function hideIframe() {
+            // 隱藏 iframe 並清除 URL
+            iframeContainer.style.display = 'none';
+            iframeContent.src = '';
+        }
+    </script>
+</body>
+</html>
